@@ -1,0 +1,211 @@
+/* Pop-up d'adhan — même identité « Nuit d'or » que la fenêtre principale. */
+@font-face {
+  font-family: 'Amiri';
+  src: url('./fonts/amiri-arabic-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope Variable';
+  src: url('./fonts/manrope-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0b1824;
+  --gold: #e9b949;
+  --gold-soft: #f7d98e;
+  --teal: #2fb3a3;
+  --text: #eef3f4;
+  --muted: #93a9b5;
+  --danger: #ff8a7a;
+  --line: rgba(233, 185, 73, 0.28);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Manrope Variable', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(320px 200px at 50% 38%, rgba(233, 185, 73, 0.16), transparent 70%),
+    radial-gradient(420px 260px at 100% 0%, rgba(47, 179, 163, 0.16), transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e9b949' stroke-opacity='0.07' stroke-width='1'%3E%3Crect x='24' y='24' width='24' height='24'/%3E%3Crect x='24' y='24' width='24' height='24' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 36h7M65 36h7M36 0v7M36 65v7'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.popup {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 0 14px;
+  -webkit-app-region: drag;
+}
+.brand {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+.kind {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #1d1505;
+  background: var(--gold);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.popup[data-kind='test'] .kind {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text);
+}
+.close {
+  -webkit-app-region: no-drag;
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 18px;
+}
+.ar {
+  font-family: 'Amiri', 'Sakkal Majalla', 'Traditional Arabic', 'Segoe UI', serif;
+  font-size: 34px;
+  line-height: 1.25;
+  color: var(--gold-soft);
+}
+.fr {
+  font-size: 17px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.time {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin-top: 4px;
+  color: var(--gold);
+}
+.where {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 0 18px 16px;
+}
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  min-height: 18px;
+}
+.popup[data-audio='playing'] .status,
+.popup[data-audio='starting'] .status {
+  color: var(--text);
+}
+.popup[data-audio='playing'] .status::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.popup[data-audio='error'] .status,
+.popup[data-audio='no-sound'] .status {
+  color: var(--danger);
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+.action {
+  font: inherit;
+  font-weight: 700;
+  font-size: 14.5px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 120, 100, 0.45);
+  background: rgba(255, 120, 100, 0.18);
+  color: #ffd9d2;
+}
+.action:hover {
+  background: rgba(255, 120, 100, 0.28);
+}
+.popup:not([data-audio='playing']):not([data-audio='starting']) .action {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+}
+.action:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup[data-audio='playing'] .status::before {
+    animation: none;
+  }
+}
